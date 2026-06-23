@@ -1,0 +1,245 @@
+/* ============================================================
+   Horizon / Cosmos hero — layout CSS
+   (the component snippet ships without styles; authored here)
+   ============================================================ */
+
+.hero-container {
+  position: relative;
+  width: 100%;
+  background-color: #05060a;
+  color: #f5f7ff;
+  isolation: isolate;
+}
+
+/* Fixed full-viewport WebGL canvas living behind the page content. */
+.hero-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  display: block;
+}
+
+/* Each "screen" is a full viewport; 3 screens => 300vh of scroll runway
+   for the camera fly-through. */
+.hero-content,
+.content-section {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 6rem clamp(1.25rem, 6vw, 6rem);
+  box-sizing: border-box;
+}
+
+/* Soft dark "pool" behind the text so it stays legible over the bright
+   stars / nebula — fades to transparent so the cosmos still shows at the edges. */
+.hero-content::before,
+.content-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 65% 55% at 50% 50%,
+    rgba(5, 6, 10, 0.62) 0%,
+    rgba(5, 6, 10, 0.32) 38%,
+    transparent 72%
+  );
+}
+
+.hero-title {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0 0.28em;
+  margin: 0 0 1.6rem;
+  font-family: var(--font-display), "Space Grotesk", system-ui, sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.015em;
+  line-height: 0.9;
+  font-size: clamp(2.6rem, 11vw, 10rem);
+  background: linear-gradient(180deg, #ffffff 0%, #d4dbff 52%, #9aa3ec 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  /* Dark halo lifts the gradient text off the busy background. */
+  filter: drop-shadow(0 2px 16px rgba(0, 0, 0, 0.7))
+    drop-shadow(0 0 2px rgba(0, 0, 0, 0.5));
+}
+
+.title-word {
+  display: inline-flex;
+}
+
+.title-char {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.hero-subtitle {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-weight: 300;
+  font-size: clamp(0.85rem, 2.2vw, 1.45rem);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(233, 238, 255, 0.9);
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.7);
+  max-width: 44ch;
+}
+
+.subtitle-line {
+  margin: 0.3rem 0;
+}
+
+/* Eyebrow label that makes each cosmos screen read as its own section. */
+.content-eyebrow {
+  margin-bottom: clamp(1rem, 3vh, 2rem);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: rgba(178, 186, 255, 0.95);
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.7);
+}
+
+/* "Scroll to explore" cue pinned near the bottom of the hero landing. */
+.hero-scroll-cue {
+  position: absolute;
+  bottom: clamp(4.5rem, 12vh, 8rem);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 0.66rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: rgba(220, 226, 255, 0.55);
+}
+
+.hero-scroll-cue-line {
+  width: 1px;
+  height: 48px;
+  background: linear-gradient(
+    to bottom,
+    rgba(220, 226, 255, 0.6),
+    transparent
+  );
+  animation: hero-scroll-cue 2s ease-in-out infinite;
+  transform-origin: top;
+}
+
+@keyframes hero-scroll-cue {
+  0%,
+  100% {
+    transform: scaleY(0.4);
+    opacity: 0.4;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+/* Decorative vertical brand label (left edge). */
+.side-menu {
+  position: fixed;
+  top: 50%;
+  left: clamp(0.5rem, 2vw, 2rem);
+  transform: translateY(-50%);
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  pointer-events: none;
+}
+
+.menu-icon {
+  display: none; /* hidden: the kinetic nav is the real menu */
+}
+
+.vertical-text {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-size: 0.7rem;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: rgba(220, 226, 255, 0.4);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+/* Scroll progress indicator (bottom center). */
+.scroll-progress {
+  position: fixed;
+  bottom: clamp(1.1rem, 4vh, 2.5rem);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  pointer-events: none;
+}
+
+.scroll-text,
+.section-counter {
+  font-size: 0.62rem;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: rgba(220, 226, 255, 0.55);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+.progress-track {
+  position: relative;
+  width: clamp(120px, 18vw, 220px);
+  height: 2px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  height: 100%;
+  background: linear-gradient(90deg, #7c83d8, #e2e8ff);
+  border-radius: 2px;
+  transition: width 0.12s linear;
+}
+
+.scroll-sections {
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 640px) {
+  .vertical-text {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress-fill {
+    transition: none;
+  }
+
+  .hero-scroll-cue-line {
+    animation: none;
+  }
+}
