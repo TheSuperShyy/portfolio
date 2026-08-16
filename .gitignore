@@ -3,29 +3,33 @@
 /.pnp
 .pnp.*
 
-# next.js
-/.next/
-/out/
-
-# production
+# build output
+/dist
 /build
 
-# misc
-.DS_Store
-*.pem
+# vercel
+.vercel
 
-# debug
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-
-# env files
+# env files (never commit — .env holds the Vercel access token)
 .env*
 !.env.example
 
 # typescript
 *.tsbuildinfo
-next-env.d.ts
+
+# screenshot sources — only the optimized .webp belongs in the repo.
+# Drop full-size PNG/JPEG in assets/shots/ and run `npm run shots`.
+assets/shots/*.png
+assets/shots/*.jpg
+assets/shots/*.jpeg
+
+# misc
+.DS_Store
+Thumbs.db
+*.pem
 
 # logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
 dev*.log

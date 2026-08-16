@@ -1,5 +1,3 @@
-"use client";
-
 import React, { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { navName } from "@/lib/site";
@@ -10,7 +8,7 @@ const NBSP = String.fromCharCode(160);
 /**
  * Full-screen intro preloader shown over the hero on first load.
  * Reveals the name, counts 0→100%, then slides up to uncover the page.
- * Uses the `noise-animation` keyframe (see app/globals.css) for film grain.
+ * Uses the `noise-animation` keyframe (see src/globals.css) for film grain.
  */
 export const Component = ({ onDone }: { onDone?: () => void }) => {
   const rootRef = useRef<HTMLDivElement>(null);

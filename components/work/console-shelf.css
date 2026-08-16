@@ -1,0 +1,145 @@
+/* Console shelf — PSP / Vita-style project browser.
+   Layout lives in Tailwind classes on the components themselves; this file
+   carries the console "chrome": the wave backdrop, the selection glow, the
+   scrollbars, and the reduced-motion overrides. */
+
+.console {
+  --console-glow: var(--color-primary);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(130% 90% at 85% -10%, rgba(99, 102, 241, 0.3), transparent 60%),
+    linear-gradient(180deg, #05060f 0%, #0a1030 50%, #101a4a 100%);
+}
+
+/* The Vita wallpaper's signature wave.
+   Each layer is drawn twice as wide as the panel, over a path whose period
+   divides the panel width exactly — so translating it by -50% lands on an
+   identical phase and the loop is seamless with no snap. Two layers running at
+   different speeds and opposite directions give it parallax. */
+.console-waves {
+  position: absolute;
+  inset: auto 0 -1px 0;
+  z-index: -1;
+  height: 68%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.console-wave {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 200%;
+  height: 100%;
+  will-change: transform;
+}
+
+.console-wave--back {
+  opacity: 0.4;
+  animation: console-wave-flow 34s linear infinite;
+}
+
+.console-wave--front {
+  height: 82%;
+  opacity: 0.6;
+  animation: console-wave-flow 21s linear infinite reverse;
+}
+
+@keyframes console-wave-flow {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* Tiles ------------------------------------------------------------------ */
+
+.console-tile {
+  opacity: 0.55;
+  transition:
+    transform 420ms var(--cubic-default),
+    opacity 420ms var(--cubic-default),
+    box-shadow 420ms var(--cubic-default);
+}
+
+.console-tile:hover {
+  opacity: 0.85;
+}
+
+.console-tile[aria-selected="true"],
+.console-tile[aria-selected="true"]:hover {
+  opacity: 1;
+  transform: scale(1.03);
+  box-shadow:
+    0 0 0 2px var(--console-glow),
+    0 24px 55px -18px rgba(79, 70, 229, 0.85);
+}
+
+.console-tile:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+/* Detail panel ----------------------------------------------------------- */
+
+/* Keyed on the selected slug in the component, so this replays on every
+   selection change rather than only on mount. */
+.console-detail {
+  animation: console-detail-in 380ms var(--cubic-default) both;
+}
+
+@keyframes console-detail-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Scrollbars ------------------------------------------------------------- */
+
+.console-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+}
+
+.console-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.console-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+}
+
+.console-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .console-wave {
+    animation: none;
+  }
+
+  .console-wave--front {
+    /* Without the flow animation the second layer sits exactly on the first,
+       so offset it to keep the two-tone silhouette. */
+    transform: translate3d(-12%, 0, 0);
+  }
+
+  .console-tile {
+    transition: none;
+  }
+
+  .console-detail {
+    animation: none;
+  }
+}

@@ -2,6 +2,12 @@
 @import "tw-animate-css";
 
 :root {
+  /* Font stacks. The families are loaded by the <link> in index.html — this is
+     what next/font/google used to inject onto <body>. */
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    sans-serif;
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+
   --color-primary: #6366f1;
   --color-primary-2: #8b5cf6;
   --color-accent: #ec4899;

@@ -1,20 +1,32 @@
-export type ProjectStatus = "Live" | "Complete" | "In progress";
+/** "Early version" marks a build that a later one supersedes — the earlier Clix
+ *  cuts, and the first Trichogenics deploy. */
+export type ProjectStatus =
+  | "Complete"
+  | "Early version"
+  | "Live"
+  | "In progress";
+
+/** Drives the category filter row on the console shelf. */
+export type ProjectGroup = "client" | "automation" | "personal";
 
 export type Project = {
   slug: string;
+  group: ProjectGroup;
   title: string;
   client: string;
   category: string;
   year: string;
   status: ProjectStatus;
   language: string;
+  /** One plain line — what the thing is. This is what the detail panel shows. */
   summary: string;
+  /** Longer form. Not currently rendered; kept for future use. */
   description: string;
   tech: string[];
   highlights: string[];
-  /** lucide-react icon name, mapped in the WorkSection component */
+  /** lucide-react icon name, mapped in components/work/project-icons.ts */
   icon: string;
-  /** two-stop gradient [from, to] used for the card artwork */
+  /** two-stop gradient [from, to], used as tile art when there is no screenshot */
   accent: [string, string];
   liveUrl?: string;
   repoUrl?: string;
@@ -23,46 +35,45 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "trichogenics",
+    group: "client",
     title: "Trichogenics",
     client: "Peretz Medical Clinic",
     category: "Medical · Web app",
     year: "2026",
-    status: "In progress",
+    status: "Early version",
     language: "Bilingual (EN / HE · RTL)",
-    summary:
-      "A premium, motion-rich rebuild of a hair-restoration clinic site — bilingual, SEO-preserving, and conversion-optimized.",
+    summary: "A website for a hair-transplant clinic.",
     description:
-      "A full Next.js 15 rebuild of an ABHRS-certified hair-transplant clinic operating in Greece and Israel. Designed to preserve existing search rankings during the WordPress migration while modernizing UX with an AI hair-analysis hero, before/after galleries, and HubSpot-integrated booking. Fully bilingual with independent EN/HE content strategies and true RTL.",
+      "A bilingual site for an ABHRS-certified hair-transplant clinic working in Greece and Israel, rebuilt from WordPress. Hebrew and English with full RTL, an AI hair-analysis feature, and HubSpot-connected consultation booking.",
     tech: [
       "Next.js 15",
       "React 19",
       "TypeScript",
       "next-intl",
       "Framer Motion",
-      "Zod",
       "HubSpot",
     ],
     highlights: [
-      "SEO-preserving URL migration with 301s, hreflang & JSON-LD",
-      "AI hair-analysis hero (HairGen) + HubSpot consultation flow",
-      "True RTL with independent Hebrew/English content",
+      "Hebrew and English with full RTL",
+      "AI hair-analysis feature",
+      "HubSpot consultation booking",
     ],
     icon: "Stethoscope",
     accent: ["#0f766e", "#14b8a6"],
-    liveUrl: "https://www.trichogenics.com",
+    liveUrl: "https://trichogenics.vercel.app",
   },
   {
     slug: "vtechazena",
+    group: "automation",
     title: "V'Techazena",
     client: "Hadas · Custom Mural Studio",
     category: "Automation · Web",
     year: "2026",
-    status: "In progress",
+    status: "Complete",
     language: "Hebrew (RTL)",
-    summary:
-      "An Instagram-to-WhatsApp lead funnel with an AI qualification bot, CRM, and self-service call booking — plus a premium portfolio site.",
+    summary: "A lead system for a custom mural studio, plus its website.",
     description:
-      "An end-to-end, no-code lead-management system for a custom wall-mural business. It captures Instagram & Facebook comments, routes them into a WhatsApp chatbot powered by Claude that qualifies leads, logs everything to a Google Sheets CRM, books phone consultations against a Google Calendar, and nurtures stalled leads automatically. Paired with a motion-rich Next.js portfolio site.",
+      "Picks up Instagram and Facebook comments, qualifies the leads through a WhatsApp bot, logs them to a Google Sheets CRM, and books calls against Google Calendar. Paired with a portfolio site for the studio.",
     tech: [
       "n8n",
       "Next.js",
@@ -70,113 +81,300 @@ export const projects: Project[] = [
       "Claude (OpenRouter)",
       "Meta Graph API",
       "Google Sheets / Calendar",
-      "GSAP",
     ],
     highlights: [
-      "LLM-classified IG/FB comment auto-reply funnel",
-      "WhatsApp AI bot with lead qualification + memory",
-      "Self-service call booking with calendar conflict checks",
+      "Instagram and Facebook comment capture",
+      "WhatsApp bot that qualifies leads",
+      "Call booking against Google Calendar",
     ],
     icon: "Brush",
     accent: ["#be185d", "#f97316"],
+    liveUrl: "https://www.vtechazena.com",
     repoUrl: "https://github.com/TheSuperShyy/vtechazena",
   },
   {
     slug: "shaked-insurance",
+    group: "client",
     title: "Shaked Insurance",
     client: "Didi Friedlander · Jerusalem",
     category: "Client website",
     year: "2026",
     status: "Complete",
     language: "Hebrew (RTL)",
-    summary:
-      "A modern, glassmorphic Hebrew landing page redesigning a dated insurance-agency site for a 25-year broker.",
+    summary: "A website for an insurance agency in Jerusalem.",
     description:
-      "A sophisticated RTL landing page for a Jerusalem insurance agency, replacing a dated legacy site. Built with a fintech-grade design language — indigo & gold branding, glassmorphism, and GSAP scroll animations — across 13 sections spanning insurance, pension, and financial services, with an interactive service toggle and animated trust stats.",
-    tech: [
-      "Next.js 16",
-      "React 19",
-      "TypeScript",
-      "Tailwind v4",
-      "GSAP ScrollTrigger",
-    ],
+      "A Hebrew landing page for an insurance, pension and finance broker, replacing an older site.",
+    tech: ["Next.js 16", "React 19", "TypeScript", "Tailwind v4", "GSAP"],
     highlights: [
-      "13-section single-page layout with GSAP smooth scroll",
-      "Interactive insurance / pension / finance toggle",
-      "Glassmorphic UI with animated CountUp stats",
+      "Hebrew, right-to-left",
+      "Insurance, pension and finance sections",
+      "Scroll animations with GSAP",
     ],
     icon: "ShieldCheck",
     accent: ["#4338ca", "#a78bfa"],
-  },
-  {
-    slug: "naama-yosef-law",
-    title: "Naama Yosef Law",
-    client: "Adv. Naama Yosef",
-    category: "Client website",
-    year: "2026",
-    status: "In progress",
-    language: "Hebrew (RTL)",
-    summary:
-      "A luxury attorney landing page with an intentional editorial identity — built to avoid the generic AI-template look.",
-    description:
-      "A single-page marketing site for an attorney, built with React + Vite and an editorial luxury design system (warm ink, ivory, muted brass). It ships with an explicit anti-AI-slop design brief enforcing intentional typography and asymmetric layouts, scroll-reveal animations, and a WhatsApp-routed contact form that needs no backend.",
-    tech: ["React", "Vite", "JavaScript", "Lenis", "CSS3"],
-    highlights: [
-      "Editorial luxury design system (Bellefair + Assistant)",
-      "Lenis smooth scroll + Fade/Mask/Directional reveals",
-      "Backend-free WhatsApp contact form",
-    ],
-    icon: "Scale",
-    accent: ["#92400e", "#d6b370"],
-  },
-  {
-    slug: "ofir-events-inventory",
-    title: "Ofir Events Inventory",
-    client: "Ofir Events · Equipment Rental",
-    category: "Automation · ERP",
-    year: "2026",
-    status: "In progress",
-    language: "Hebrew (RTL)",
-    summary:
-      "Automatic sync between Priority ERP orders and a Google Sheets inventory tracker, with a WhatsApp availability bot.",
-    description:
-      "An inventory-automation system for an event-rental business. A Next.js upload page ingests Priority ERP quote/order PDFs, a deterministic (no-LLM) parser extracts Hebrew items and quantities, routes them to the right per-event-date inventory tab, and updates the sheet — superseding quotes with orders so nothing is double-counted. An n8n-powered WhatsApp bot answers real-time availability queries in Hebrew.",
-    tech: [
-      "Next.js",
-      "n8n",
-      "Google Sheets API",
-      "GreenAPI (WhatsApp)",
-      "Node.js",
-      "PDF parsing",
-    ],
-    highlights: [
-      "Deterministic Hebrew Priority-PDF parser",
-      "Per-event-date routing with quote→order supersession",
-      "Hebrew WhatsApp bot for live availability",
-    ],
-    icon: "Boxes",
-    accent: ["#0e7490", "#22d3ee"],
-    repoUrl: "https://github.com/TheSuperShyy/ofir-events",
+    liveUrl: "https://shaked-insurance.vercel.app",
   },
   {
     slug: "reuven-isaac-law",
+    group: "client",
     title: "Reuven Isaac Law",
     client: "Reuven Isaac · Petah Tikva",
     category: "Client website",
     year: "2025",
-    status: "Live",
+    status: "Complete",
     language: "Hebrew (RTL)",
-    summary:
-      "A clean, fully responsive bilingual homepage for a law & notary office across six practice areas.",
+    summary: "A website for a law and notary office.",
     description:
-      "A modern, bilingual (Hebrew/English) homepage for an Israeli law and notary office covering tort, family, inheritance, real-estate, labor, and insolvency law. Hand-built in pure HTML/CSS/JS with a sticky header, practice-area cards, attorney bio, articles, scroll-reveal animations, and WhatsApp contact — no build step, deploys anywhere.",
+      "A bilingual homepage for an Israeli law and notary office covering six practice areas. Built in plain HTML, CSS and JavaScript with no build step.",
     tech: ["HTML5", "CSS3", "JavaScript", "RTL"],
     highlights: [
-      "Six practice-area cards with custom imagery",
-      "IntersectionObserver scroll animations",
-      "Zero-dependency — pure HTML/CSS/JS, deploys anywhere",
+      "Six practice areas",
+      "Hebrew and English",
+      "No build step — plain HTML, CSS and JS",
     ],
     icon: "Landmark",
     accent: ["#1e3a5f", "#c9a227"],
+    liveUrl: "https://reuvenlaw-website.vercel.app",
+  },
+  {
+    slug: "tal-shulmark",
+    group: "client",
+    title: "Tal Shulmark",
+    client: "Tal Shulmark Ltd. · Israel",
+    category: "Client website",
+    year: "2026",
+    status: "Complete",
+    language: "Hebrew (RTL)",
+    summary: "A website for a pest-control company.",
+    description:
+      "A Hebrew site for a licensed pest-management and bird-control company serving industrial, institutional and residential clients across Israel.",
+    tech: ["Next.js", "React", "TypeScript", "Tailwind", "RTL"],
+    highlights: [
+      "ISO 9001 and 14001 certifications",
+      "'Themis' monitoring system",
+      "Client portal login",
+    ],
+    icon: "Bug",
+    accent: ["#166534", "#65a30d"],
+    liveUrl: "https://www.shulmarkcontrol.com",
+  },
+  {
+    slug: "or-hatzaddik",
+    group: "client",
+    title: "Or HaTzaddik — Hafrashat Challah",
+    client: "Ronit Barash · Or HaTzaddik",
+    category: "Event landing page",
+    year: "2026",
+    status: "Complete",
+    language: "Hebrew (RTL)",
+    summary: "A landing page for a hafrashat-challah evening.",
+    description:
+      "A Hebrew event page for Ronit Barash's Or HaTzaddik, promoting a hafrashat-challah evening.",
+    tech: ["Next.js", "React", "Tailwind", "RTL"],
+    highlights: [
+      "Hebrew, right-to-left",
+      "Single event page",
+      "Or HaTzaddik branding",
+    ],
+    icon: "Flame",
+    accent: ["#b45309", "#f59e0b"],
+    liveUrl: "https://ronit-wedding.vercel.app",
+  },
+  {
+    slug: "ronit-uman-journey",
+    group: "client",
+    title: "A Women's Journey to Uman",
+    client: "Ronit Barash · Or HaTzaddik",
+    category: "Event landing page",
+    year: "2026",
+    status: "Complete",
+    language: "Hebrew (RTL)",
+    summary: "A landing page for a women's trip to Uman.",
+    description:
+      "A Hebrew landing page for a women's guided journey to Uman led by Ronit Barash, built around a Tu B'Av campaign.",
+    tech: ["Next.js", "React", "Tailwind", "RTL"],
+    highlights: [
+      "Hebrew, right-to-left",
+      "Tu B'Av campaign hook",
+      "Enquiry call-to-action",
+    ],
+    icon: "Compass",
+    accent: ["#7c3aed", "#c084fc"],
+    liveUrl: "https://www.orhazadik.online",
+  },
+
+  // The Clix brand, V0 → Final. Five rebuilds of my own studio site; the version
+  // labels match the screenshots in assets/shots/clix-*.webp.
+  {
+    slug: "clix-v0",
+    group: "automation",
+    title: "Clix V0",
+    client: "Clix · Own studio",
+    category: "AI Automation · Web",
+    year: "2026",
+    status: "Early version",
+    language: "Hebrew (RTL)",
+    summary: "The first version of my studio site.",
+    description:
+      "A Hebrew site for Clix, my AI and automation studio, headlined 'hyper-automation, built for the people who execute.' Violet on black.",
+    tech: ["Next.js", "React", "TypeScript", "Tailwind", "RTL"],
+    highlights: [
+      "Violet-on-black design",
+      "AI voice agents and lead bots as the headline offer",
+      "Hebrew, right-to-left",
+    ],
+    icon: "Bot",
+    accent: ["#2e1065", "#d946ef"],
+    liveUrl: "https://clix-vert.vercel.app",
+  },
+  {
+    slug: "clix-v1",
+    group: "automation",
+    title: "Clix V1",
+    client: "Clix · Own studio",
+    category: "AI Automation · Web",
+    year: "2026",
+    status: "Early version",
+    language: "Hebrew (RTL)",
+    summary: "The second version of my studio site.",
+    description:
+      "A white, near-empty page built around a 3D Clix logo you can drag to rotate, headlined 'engineered AI systems for your business.'",
+    tech: ["React", "Vite", "TypeScript"],
+    highlights: [
+      "Draggable 3D logo as the whole hero",
+      "White, minimal layout",
+      "Hebrew, right-to-left",
+    ],
+    icon: "Sparkles",
+    accent: ["#f3f4f6", "#111827"],
+    liveUrl: "https://clixsolutions.vercel.app",
+  },
+  {
+    slug: "clix-v2",
+    group: "automation",
+    title: "Clix V2",
+    client: "Clix · Own studio",
+    category: "AI Automation · Web",
+    year: "2026",
+    status: "Complete",
+    language: "Hebrew (RTL)",
+    summary: "The third version of my studio site.",
+    description:
+      "A fuller site with a particle-field logo, sections for services, industries, projects, insights and a playground, and an 'ask Clix' chat launcher.",
+    tech: ["Next.js", "React", "TypeScript", "Tailwind", "RTL"],
+    highlights: [
+      "Particle-field logo hero",
+      "Services, industries, projects, insights, playground",
+      "'Ask Clix' chat launcher",
+    ],
+    icon: "Workflow",
+    accent: ["#020617", "#2563eb"],
+    liveUrl: "https://clix-info.vercel.app",
+  },
+  {
+    slug: "clix-v3",
+    group: "automation",
+    title: "Clix V3",
+    client: "Clix · Own studio",
+    category: "AI Automation · Web",
+    year: "2026",
+    status: "Complete",
+    language: "Hebrew (RTL)",
+    summary: "The fourth version of my studio site.",
+    description:
+      "A navy and crimson design built around a rendered sphere, with navigation covering solutions, capabilities, services, talks and industries.",
+    tech: ["React", "Vite", "TypeScript", "Tailwind", "RTL"],
+    highlights: [
+      "Navy and crimson design",
+      "Rendered sphere hero",
+      "Adds talks and industries",
+    ],
+    icon: "LayoutTemplate",
+    accent: ["#0b1020", "#dc2626"],
+    liveUrl: "https://clix-main-page.vercel.app",
+  },
+  {
+    slug: "clix-final",
+    group: "automation",
+    title: "Clix Final",
+    client: "Clix · Own studio",
+    category: "AI Automation · Web",
+    year: "2026",
+    status: "Complete",
+    language: "English / Hebrew",
+    summary: "The current version of my studio site.",
+    description:
+      "English-first with a Hebrew toggle, headlined 'you bring the business, we bring the intelligence.' Carries a live ticker of AI model prices.",
+    tech: ["Next.js", "React", "TypeScript", "Tailwind"],
+    highlights: [
+      "English with a Hebrew toggle",
+      "Live AI model price ticker",
+      "Product, Security, Company and Customers sections",
+    ],
+    icon: "Building2",
+    accent: ["#312e81", "#fb923c"],
+    liveUrl: "https://clixmainwebsite.vercel.app",
+  },
+
+  {
+    slug: "rtech-assistant",
+    group: "automation",
+    title: "R-Tech Assistant",
+    client: "R-Tech · JobNimbus",
+    category: "Internal tool · AI",
+    year: "2026",
+    status: "Complete",
+    language: "English",
+    summary: "An assistant for JobNimbus.",
+    description:
+      "A read-only, natural-language assistant for the JobNimbus CRM, behind a login.",
+    tech: ["Next.js", "React", "TypeScript"],
+    highlights: ["Natural-language queries", "Read-only", "Login required"],
+    icon: "Wrench",
+    accent: ["#b45309", "#facc15"],
+    liveUrl: "https://web-ebon-mu-39.vercel.app/login",
+  },
+  {
+    slug: "netflix-clone",
+    group: "personal",
+    title: "Netflix ni Yul",
+    client: "Personal project",
+    category: "Personal build",
+    year: "2026",
+    status: "Complete",
+    language: "English",
+    summary: "A streaming site for public-domain films.",
+    description:
+      "A Netflix-style interface for public-domain and free-licensed films, with rows for new, trending and open movies.",
+    tech: ["Next.js", "React", "TypeScript", "Tailwind"],
+    highlights: [
+      "Netflix-style layout",
+      "Public-domain and freely licensed films",
+      "Browse rows by category",
+    ],
+    icon: "Film",
+    accent: ["#7f1d1d", "#ef4444"],
+    liveUrl: "https://netflix-clone-three-liart-52.vercel.app",
+  },
+  {
+    slug: "tachiyul-manga-reader",
+    group: "personal",
+    title: "Tachiyul",
+    client: "Personal project",
+    category: "Personal build",
+    year: "2026",
+    status: "Complete",
+    language: "English",
+    summary: "A manga reader built on MangaDex.",
+    description:
+      "A manga reader using the MangaDex API, with popular and latest-update listings.",
+    tech: ["Next.js", "React", "MangaDex API"],
+    highlights: [
+      "Popular and latest-update listings",
+      "Built on the MangaDex API",
+    ],
+    icon: "BookOpen",
+    accent: ["#6d28d9", "#f472b6"],
+    liveUrl: "https://tachiyul-manga-reader.vercel.app",
   },
 ];

@@ -6,7 +6,7 @@ import { AboutSection } from "@/components/sections/about-section";
 import { ContactSection } from "@/components/sections/contact-section";
 import { Footer } from "@/components/sections/footer";
 
-export default function Home() {
+export function App() {
   return (
     <>
       <Preloader />

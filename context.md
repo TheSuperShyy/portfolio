@@ -32,11 +32,9 @@ Data lives in `lib/projects.ts`. Summary:
 
 | Project | Client | What it is | Stack | Status |
 |---|---|---|---|---|
-| **Trichogenics** | Peretz Medical | Bilingual hair-transplant clinic rebuild, SEO-preserving, AI hair-analysis hero | Next.js 15, next-intl, Framer Motion, HubSpot | In progress · [live](https://www.trichogenics.com) |
+| **Trichogenics** | Peretz Medical | Bilingual hair-transplant clinic rebuild, SEO-preserving, AI hair-analysis hero | Next.js 15, next-intl, Framer Motion, HubSpot | In progress · [live](https://trichogenics.vercel.app) |
 | **V'Techazena** | Hadas (mural studio) | IG/FB→WhatsApp lead funnel + AI qualification bot + CRM + call booking, plus a portfolio site | n8n, Next.js, GreenAPI, Claude, Google APIs | In progress |
 | **Shaked Insurance** | Didi Friedlander | Glassmorphic RTL insurance landing page (redesign) | Next.js 16, GSAP | Complete |
-| **Naama Yosef Law** | Adv. Naama Yosef | Luxury attorney landing page, editorial / anti-AI-slop design | React, Vite, Lenis | In progress |
-| **Ofir Events Inventory** | Ofir Events | Priority ERP → Google Sheets inventory sync via PDF parsing + WhatsApp availability bot | Next.js, n8n, Sheets API | In progress |
 | **Reuven Isaac Law** | Reuven Isaac | Bilingual law & notary homepage, six practice areas | HTML/CSS/JS | Live |
 
 Common thread: Hebrew / RTL, conversion-focused design, and automation glue.

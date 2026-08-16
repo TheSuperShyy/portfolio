@@ -23,8 +23,8 @@ export const site = {
   },
   links: {
     github: "https://github.com/TheSuperShyy",
-    // TODO: your LinkedIn URL
-    linkedin: "",
+    linkedin:
+      "https://www.linkedin.com/in/yul-grant-gatchalian-188309361/",
   },
 } as const;
 
