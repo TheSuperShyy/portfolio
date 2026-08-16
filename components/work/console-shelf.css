@@ -60,10 +60,26 @@
 
 .console-tile {
   opacity: 0.55;
+  /* transform and opacity only — both composite without repainting. */
   transition:
     transform 420ms var(--cubic-default),
-    opacity 420ms var(--cubic-default),
-    box-shadow 420ms var(--cubic-default);
+    opacity 420ms var(--cubic-default);
+}
+
+/* The ring and glow live on a pseudo-element whose box-shadow never changes;
+   only its opacity animates. Transitioning a 55px-blur box-shadow directly
+   repaints every one of the 15 tiles on each selection change. */
+.console-tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow:
+    0 0 0 2px var(--console-glow),
+    0 24px 55px -18px rgba(79, 70, 229, 0.85);
+  transition: opacity 420ms var(--cubic-default);
 }
 
 .console-tile:hover {
@@ -74,9 +90,10 @@
 .console-tile[aria-selected="true"]:hover {
   opacity: 1;
   transform: scale(1.03);
-  box-shadow:
-    0 0 0 2px var(--console-glow),
-    0 24px 55px -18px rgba(79, 70, 229, 0.85);
+}
+
+.console-tile[aria-selected="true"]::after {
+  opacity: 1;
 }
 
 .console-tile:focus-visible {
@@ -135,7 +152,8 @@
     transform: translate3d(-12%, 0, 0);
   }
 
-  .console-tile {
+  .console-tile,
+  .console-tile::after {
     transition: none;
   }
 

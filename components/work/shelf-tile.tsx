@@ -31,7 +31,9 @@ export function ShelfTile({
       tabIndex={selected ? 0 : -1}
       data-slug={project.slug}
       onClick={onSelect}
-      className="console-tile relative block w-64 shrink-0 overflow-hidden rounded-xl border border-white/15 text-left lg:w-full"
+      // Narrow enough on phones that the next tile peeks in and the strip
+      // reads as scrollable; full-width once it becomes a column at lg.
+      className="console-tile relative block w-[13.5rem] shrink-0 snap-start overflow-hidden rounded-xl border border-white/15 text-left sm:w-60 lg:w-full"
     >
       <div className="relative aspect-[16/10] w-full overflow-hidden">
         {shot ? (

@@ -3,14 +3,20 @@ import type { ProjectGroup } from "@/lib/projects";
 
 export type FilterKey = "all" | ProjectGroup;
 
-type Filter = { key: FilterKey; label: string; Icon: LucideIcon };
+type Filter = {
+  key: FilterKey;
+  label: string;
+  /** Used below `sm`, where the full labels wrap the row onto three lines. */
+  short: string;
+  Icon: LucideIcon;
+};
 
 /** The console's top icon row. Order is fixed; counts come from the data. */
 export const FILTERS: Filter[] = [
-  { key: "all", label: "All", Icon: LayoutGrid },
-  { key: "client", label: "Client sites", Icon: Briefcase },
-  { key: "automation", label: "Automation & AI", Icon: Bot },
-  { key: "personal", label: "Personal", Icon: Gamepad2 },
+  { key: "all", label: "All", short: "All", Icon: LayoutGrid },
+  { key: "client", label: "Client sites", short: "Client", Icon: Briefcase },
+  { key: "automation", label: "Automation & AI", short: "AI", Icon: Bot },
+  { key: "personal", label: "Personal", short: "Personal", Icon: Gamepad2 },
 ];
 
 type FilterBarProps = {
@@ -43,9 +49,11 @@ export function FilterBar({ active, counts, onChange }: FilterBarProps) {
       role="tablist"
       aria-label="Filter projects by type"
       onKeyDown={handleKeyDown}
-      className="flex flex-wrap items-center justify-center gap-1 px-4 pb-5 pt-4 sm:gap-3 sm:px-6"
+      // No wrapping: below sm the four labels would break onto three ragged
+      // rows. The row scrolls instead, and centres once it fits.
+      className="console-scroll flex items-center justify-start gap-1 overflow-x-auto px-3 pb-5 pt-4 sm:justify-center sm:gap-3 sm:overflow-visible sm:px-6"
     >
-      {FILTERS.map(({ key, label, Icon }) => {
+      {FILTERS.map(({ key, label, short, Icon }) => {
         const isActive = key === active;
         return (
           <button
@@ -56,19 +64,20 @@ export function FilterBar({ active, counts, onChange }: FilterBarProps) {
             aria-selected={isActive}
             tabIndex={isActive ? 0 : -1}
             onClick={() => onChange(key)}
-            className={`group flex flex-col items-center gap-1.5 rounded-xl px-3 py-2 transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-5 ${
+            className={`group flex shrink-0 flex-col items-center gap-1.5 rounded-xl px-2.5 py-2 transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-5 ${
               isActive ? "text-white" : "text-white/40 hover:text-white/70"
             }`}
           >
             <Icon
-              className={`size-6 transition-transform duration-300 sm:size-7 ${
+              className={`size-5 transition-transform duration-300 sm:size-7 ${
                 isActive ? "scale-110 drop-shadow-[0_0_12px_rgba(99,102,241,0.9)]" : ""
               }`}
               strokeWidth={1.6}
               aria-hidden
             />
-            <span className="text-[0.6rem] font-semibold uppercase tracking-[0.14em] sm:text-[0.66rem]">
-              {label}
+            <span className="whitespace-nowrap text-[0.58rem] font-semibold uppercase tracking-[0.1em] sm:text-[0.66rem] sm:tracking-[0.14em]">
+              <span className="sm:hidden">{short}</span>
+              <span className="hidden sm:inline">{label}</span>
               <span className="ml-1 text-white/35">{counts[key]}</span>
             </span>
             <span

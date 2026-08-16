@@ -28,6 +28,60 @@
   animation: noise-animation 0.6s steps(2) infinite;
 }
 
+/* Centred brandmark. The rest of the overlay is bottom-anchored, so this is
+   positioned against the viewport rather than living in .preloader-inner.
+   Uses the `translate` property, not `transform`, so GSAP can own `transform`
+   for the scale/fade without the two fighting. */
+.preloader-mark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  z-index: 1;
+  width: clamp(4.5rem, 13vw, 8.5rem);
+  height: auto;
+  will-change: transform, opacity;
+}
+
+.preloader-mark-orbit,
+.preloader-mark-core {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+}
+
+.preloader-mark-orbit {
+  animation: preloader-orbit 6s linear infinite;
+}
+
+.preloader-mark-core {
+  animation: preloader-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes preloader-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes preloader-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.28);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preloader-mark-orbit,
+  .preloader-mark-core {
+    animation: none;
+  }
+}
+
 .preloader-inner {
   position: relative;
   z-index: 1;

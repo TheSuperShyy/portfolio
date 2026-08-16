@@ -5,7 +5,7 @@ export function WorkSection() {
   const liveCount = projects.filter((project) => project.liveUrl).length;
 
   return (
-    <section id="work" className="mx-auto max-w-7xl px-6 py-24 md:py-32">
+    <section id="work" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 md:py-32">
       <header className="mb-10 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
         <div>
           <p className="mb-3 text-sm font-medium uppercase tracking-[0.35em] text-[var(--color-primary)]">

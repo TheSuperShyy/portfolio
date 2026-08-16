@@ -36,6 +36,8 @@ export const Component = () => {
     nebula: null,
     mountains: [],
     animationId: null,
+    /** Set by the IntersectionObserver / visibilitychange handlers below. */
+    isPaused: false,
   });
 
   // ---- Hero + cosmos copy ----
@@ -82,14 +84,22 @@ export const Component = () => {
       refs.camera.position.z = 100;
       refs.camera.position.y = 20;
 
-      // Renderer
+      // Renderer. Antialiasing is dropped on small screens — the bloom pass
+      // already softens edges, and MSAA is one of the more expensive things
+      // a phone GPU can be asked for.
+      const isSmallScreen = window.innerWidth < 768;
       refs.renderer = new THREE.WebGLRenderer({
         canvas: canvasRef.current!,
-        antialias: true,
+        antialias: !isSmallScreen,
         alpha: true,
+        powerPreference: "high-performance",
       });
       refs.renderer.setSize(window.innerWidth, window.innerHeight);
-      refs.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      // Cost scales with the square of this, so a 3x phone rendering at 3x is
+      // 4x the fragments of one capped at 1.5 — for no visible gain at that size.
+      refs.renderer.setPixelRatio(
+        Math.min(window.devicePixelRatio, isSmallScreen ? 1.5 : 2)
+      );
       refs.renderer.toneMapping = THREE.ACESFilmicToneMapping;
       refs.renderer.toneMappingExposure = 0.5;
 
@@ -122,7 +132,9 @@ export const Component = () => {
 
     const createStarField = () => {
       const { current: refs } = threeRefs;
-      const starCount = 5000;
+      // 3 layers × this many points. 15k points is fine on a desktop GPU but is
+      // the single biggest per-frame cost on a phone, so halve it there.
+      const starCount = window.innerWidth < 768 ? 2200 : 5000;
 
       for (let i = 0; i < 3; i++) {
         const geometry = new THREE.BufferGeometry();
@@ -358,6 +370,12 @@ export const Component = () => {
       const { current: refs } = threeRefs;
       refs.animationId = requestAnimationFrame(animate);
 
+      // The canvas is position:fixed behind an opaque .site-main, so once the
+      // page is scrolled past the hero it is rendering 15k points, a nebula and
+      // a bloom pass every frame that nobody can see. Skipping the body of the
+      // loop is what keeps scrolling the rest of the page smooth.
+      if (refs.isPaused) return;
+
       const time = Date.now() * 0.001;
 
       // Update stars
@@ -430,6 +448,33 @@ export const Component = () => {
 
     window.addEventListener("resize", handleResize);
 
+    // Pause the render loop whenever the cosmos is not actually on screen —
+    // either scrolled past, or the tab is in the background. Tracked as two
+    // independent conditions so that un-hiding the tab does not resume a hero
+    // that is still scrolled out of view, and vice versa.
+    let onScreen = true;
+    let tabVisible = !document.hidden;
+    const syncPaused = () => {
+      threeRefs.current.isPaused = !(onScreen && tabVisible);
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        onScreen = entry.isIntersecting;
+        syncPaused();
+      },
+      // Resume slightly before it scrolls back into view, so the first visible
+      // frame is current rather than stale.
+      { rootMargin: "300px 0px" }
+    );
+    if (containerRef.current) observer.observe(containerRef.current);
+
+    const handleVisibility = () => {
+      tabVisible = !document.hidden;
+      syncPaused();
+    };
+    document.addEventListener("visibilitychange", handleVisibility);
+
     // Cleanup
     return () => {
       const { current: refs } = threeRefs;
@@ -438,6 +483,8 @@ export const Component = () => {
         cancelAnimationFrame(refs.animationId);
       }
 
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", handleVisibility);
       window.removeEventListener("resize", handleResize);
 
       // Dispose Three.js resources
@@ -673,10 +720,23 @@ export const Component = () => {
       refs.nebula.position.z = refs.mountains[3].position.z;
     };
 
-    window.addEventListener("scroll", handleScroll);
+    // Passive so the listener can never block scrolling, and coalesced to one
+    // run per frame — scroll events can fire far more often than that, and the
+    // handler walks the mountain layers and writes camera targets each time.
+    let queued = false;
+    const onScroll = () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => {
+        queued = false;
+        handleScroll();
+      });
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
     handleScroll(); // Set initial position
 
-    return () => window.removeEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", onScroll);
   }, [totalSections]);
 
   const splitTitle = (text: string) =>

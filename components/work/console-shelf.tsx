@@ -176,13 +176,16 @@ export function ConsoleShelf({ projects }: { projects: Project[] }) {
       <StatusBar />
       <FilterBar active={filter} counts={counts} onChange={changeFilter} />
 
-      <div className="flex flex-col gap-2 lg:h-[34rem] lg:flex-row lg:gap-6 lg:px-6 lg:pb-6">
+      <div className="flex flex-col gap-1 lg:h-[34rem] lg:flex-row lg:gap-6 lg:px-6 lg:pb-6">
         <div
           ref={listRef}
           role="listbox"
           aria-label="Projects"
           onKeyDown={handleKeyDown}
-          className="console-scroll flex shrink-0 gap-3 overflow-x-auto px-4 pb-4 sm:px-6 lg:w-[19rem] lg:flex-col lg:overflow-x-hidden lg:overflow-y-auto lg:px-0 lg:pb-0 lg:pr-2"
+          // Setting overflow on one axis makes the other compute to `auto`, so
+          // the selected tile's scale + glow would be clipped by the scroll
+          // box. The padding on both axes is what gives that room.
+          className="console-scroll flex shrink-0 snap-x gap-3 overflow-x-auto px-4 py-3 sm:px-6 lg:w-[19rem] lg:snap-none lg:flex-col lg:overflow-y-auto lg:overflow-x-hidden lg:px-2 lg:py-2"
         >
           {visible.map((project, index) => (
             <ShelfTile
